@@ -21,6 +21,8 @@ hexo.extend.helper.register('cloudTags', function (options = {}) {
   const env = this
   let { source, minfontsize, maxfontsize, limit, unit = 'px', orderby, order, page = 'tags', custom_colors } = options
 
+  source = (orderby === 'random' || orderby === 'rand') ? source.random() : source.sort(orderby, order)
+
   if (limit > 0) {
     source = source.limit(limit)
   }
@@ -65,7 +67,7 @@ hexo.extend.helper.register('cloudTags', function (options = {}) {
     return `font-size: ${parseFloat(size.toFixed(2))}${unit}; ${colorStyle}`
   }
 
-  return source.sort(orderby, order).map((tag, idx) => {
+  return source.map((tag, idx) => {
     const ratio = length ? sizeMap.get(tag.length) / length : 0
     const size = minfontsize + ((maxfontsize - minfontsize) * ratio)
 

@@ -38,10 +38,6 @@ post_meta:
     label: true
 ```
 
-::: warning 遗留字段
-`post_meta.post.position`（元信息 `left` / `center` 对齐）仍存在于配置文件中，但**当前版本没有实现**，改它不会有任何效果。
-:::
-
 ## 版权声明 `post_copyright`
 
 在文章末尾追加版权声明区块。

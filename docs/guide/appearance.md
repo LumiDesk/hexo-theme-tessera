@@ -25,10 +25,10 @@ darkmode:
 
 | 值 | 行为 |
 | --- | --- |
-| `1` 或 `false` | 优先跟随系统；系统无偏好时，按时间段切深色（默认 18:00–次日 7:00 前） |
+| `1` 或 `false` | 优先跟随系统；系统无偏好时，按时间段切深色（默认 18:00–次日 6:00 前） |
 | `2` | 忽略系统偏好，始终按时间段切深色（默认同上） |
 
-时间段按整点小时比较：`hour <= start` 或 `hour >= end` 时为深色。默认 `start = 6`、`end = 18`，即 18:00 起算深色，一直到次日 6:59；7:00 起恢复浅色。
+时间段按整点小时比较：`hour < start` 或 `hour >= end` 时为深色。默认 `start = 6`、`end = 18`，即 18:00 起算深色，次日 6:00 起恢复浅色。
 
 首屏的初始 `data-theme` 由 [`display_mode`](/config/reference#beautify)（`light` / `dark`）占位，随后由内联脚本按上述规则在绘制前修正，避免闪烁。深色模式下，玻璃碎片背景、卡片等都会切换配色。
 
@@ -42,10 +42,6 @@ darkmode:
 rounded_corners_ui: true     # UI 元素是否使用圆角（false 为直角）
 text_align_justify: false    # 正文是否两端对齐
 ```
-
-::: warning 遗留字段
-`mask.header` / `mask.footer` 仍出现在主题 `_config.yml` 中，但它们是早期全幅页头时期的遗留项，**当前版本不生效**；页脚的渐隐效果是固定样式，不受配置控制。
-:::
 
 ## 加载动画 `preloader`
 

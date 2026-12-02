@@ -49,7 +49,7 @@
 2. `_config.yml` —— 有注释的、对外文档化的主题配置。绝大多数字段与上一项一致，但 `home_top` 的示例数据（标语、图标墙、分类、推荐位）**只在这里**提供。
 3. 站点根目录的 `_config.<theme-dir>.yml`（如 `_config.tessera.yml`）—— 每个站点的覆盖配置；用户在这里定制，无需改动主题。Hexo 会把站点配置深合并进主题配置，`init.js` 再把第 1 层垫在底下；站点配置始终优先。
 
-合并逻辑在 `scripts/events/init.js`（用 `hexo-util` 的 `deepMerge`）。注意数组是**按位置深合并**：站点配置里写更短的 `home_top.icons` / `home_top.category` 不会删掉主题示例的尾部项（详见 `docs/guide/homepage.md`）。**改默认值时，`default_config.js` 与 `_config.yml` 中同时存在的字段两处都要同步改**；只存在于 `_config.yml` 的示例数据不需要镜像。同时别忘了把相关字段的说明在 `docs/` 里同步更新。
+合并逻辑在 `scripts/events/init.js`（用 `hexo-util` 的 `deepMerge`）。站点配置里的数组会由 `applyArrayOverrides()` 整体替换主题数组（`home_top.icons` / `category` 等可直接写更短的列表）。**改默认值时，`default_config.js` 与 `_config.yml` 中同时存在的字段两处都要同步改**；只存在于 `_config.yml` 的示例数据不需要镜像。同时别忘了把相关字段的说明在 `docs/` 里同步更新。
 
 > 历史遗留：旧的 `tessera.yml`（放在 `_data/` 下）已废弃，`init.js` 检测到会直接报错，要求改用 `_config.tessera.yml`。
 

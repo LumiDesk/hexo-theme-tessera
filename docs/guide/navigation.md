@@ -9,7 +9,6 @@ nav:
   logo: /img/tessera-logo.svg   # 导航栏 Logo 图片
   display_title: true           # 是否显示站点标题
   display_post_title: true      # 下滑时是否在导航栏显示文章标题（标题滚动切换）
-  fixed: false                  # 兼容旧配置保留，详见下表
 ```
 
 | 字段 | 默认 | 说明 |
@@ -17,7 +16,6 @@ nav:
 | `logo` | `/img/tessera-logo.svg` | 导航栏左侧 Logo |
 | `display_title` | `true` | 是否显示站点标题文字 |
 | `display_post_title` | `true` | 开启后，文章页下滑时导航栏标题会从「博客名」滚动切换为「文章标题」 |
-| `fixed` | `false` | 兼容旧配置保留。Tessera 的顶栏**始终固定**，该字段目前只影响文章页 TOC 的最大高度，通常无需修改 |
 
 ::: tip 顶栏行为
 Tessera 的顶栏是一条始终固定在页面顶部的全宽磨砂导航条：未滚动时无分割线，下滑后出现分割线与阴影。它不会像某些主题那样随滚动方向整体收起或展开。

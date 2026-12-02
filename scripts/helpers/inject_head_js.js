@@ -89,7 +89,7 @@ hexo.extend.helper.register('inject_head_js', function () {
           if (window.matchMedia('(prefers-color-scheme: light)').matches) return 'light'
         }
         const hour = new Date().getHours()
-        return (hour <= ${start} || hour >= ${end}) ? 'dark' : 'light'
+        return (hour < ${start} || hour >= ${end}) ? 'dark' : 'light'
       }
       btf.resolveAutoTheme = resolveAutoTheme
 

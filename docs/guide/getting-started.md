@@ -54,8 +54,8 @@ hexo clean && hexo generate   # 或 hexo server
 
 你只需要在 `_config.tessera.yml` 里写**想要修改的字段**，其余字段会自动回退到上两层的值。
 
-::: warning 数组是「按位置深合并」的
-配置合并对数组并不做整体替换：自定义数组会覆盖同位置的项，**未覆盖的尾部项仍会保留**。因此 `home_top.icons` / `home_top.category` 这类数组如果写得比主题自带的示例短，多出来的示例项还会显示。详见[首页 · 开屏模块](/guide/homepage#首页开屏模块-home-top)。
+::: tip 数组会整体替换
+站点 `_config.tessera.yml` 里的数组会整体替换主题默认数组（由 `scripts/events/init.js` 处理），不需要写满与示例相同的长度。例如 `home_top.icons` 直接写自己的列表即可，写成空数组或 `null` 可清空该组。
 :::
 
 ::: warning 已废弃

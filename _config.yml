@@ -12,8 +12,6 @@ nav:
   logo: /img/tessera-logo.svg
   display_title: true
   display_post_title: true
-  # 兼容旧配置保留：顶栏始终固定，该值目前只影响文章页 TOC 的最大高度
-  fixed: false
 
 menu:
   # 首页: / || fas fa-home
@@ -99,8 +97,6 @@ post_meta:
     tags: false
     label: true
   post:
-    # 遗留字段：可选 left（左对齐）/ center（居中），当前版本未实现，改后无效果
-    position: left
     # 可选: created / updated / both
     date_type: both
     # 可选: date / relative
@@ -270,7 +266,7 @@ aside:
     color: false
     # 自定义配色数组，仅在 color: true 时生效
     custom_colors:
-    # 标签排序依据: random / name / length（color: true 时 random 不生效）
+    # 标签排序依据: random / name / length
     orderby: random
     # 排序方向: 1 升序; -1 降序
     order: 1
@@ -310,8 +306,7 @@ aside:
 # --------------------------------------
 
 # 右下角按钮距离底部的距离
-# 必须写成带单位的字符串，如 40px；留空默认 40px
-# 只写数字（如 40）会让 Stylus 的 convert() 报错，导致构建失败
+# 可写 40（数字）或 '40px'（字符串）；留空默认 40px
 rightside_bottom:
 
 # 简繁中文转换
@@ -338,8 +333,8 @@ darkmode:
   # autoChangeMode: 2  始终按时间段切换为深色（忽略系统偏好）
   # autoChangeMode: false
   autoChangeMode: false
-  # 深色时段边界，取值 0 ~ 24；hour <= start 或 hour >= end 时为深色
-  # 不设置时默认为 6 和 18，即 18:00 起至次日 7:00 前为深色
+  # 深色时段边界，取值 0 ~ 24；hour < start 或 hour >= end 时为深色
+  # 不设置时默认为 6 和 18，即 18:00 起至次日 6:00 前为深色
   start:
   end:
   # 检测到 Dark Reader 等浏览器改色插件时，在首页顶部显示可关闭的提示
@@ -671,8 +666,8 @@ umami_analytics:
 # https://www.googletagmanager.com/
 google_tag_manager:
   tag_id:
-  # 可选，留空使用 https://www.googletagmanager.com
-  domain:
+  # 可选，默认 https://www.googletagmanager.com
+  domain: https://www.googletagmanager.com
 
 # --------------------------------------
 # 广告
@@ -742,10 +737,6 @@ rounded_corners_ui: true
 # 正文两端对齐（每行等宽）
 text_align_justify: false
 
-# 遗留字段（早期全幅页头时期）：当前版本不生效，保留仅为兼容旧配置
-mask:
-  header: true
-  footer: true
 
 # 加载动画
 preloader:

@@ -120,7 +120,13 @@ $tag-hide-toggle-bg = #f0f0f0
 $preloader-bg = #37474f
 $preloader-word-color = #fff
 // rightside
-$rightside-bottom = hexo-config('rightside_bottom') ? convert(hexo-config('rightside_bottom')) : 40px
+// 允许写 40（数字）或 '40px'（字符串）；统一转成 px
+$rightside-bottom-raw = hexo-config('rightside_bottom')
+$rightside-bottom = 40px
+if $rightside-bottom-raw
+  $rightside-bottom = type($rightside-bottom-raw) == 'unit' ? unit($rightside-bottom-raw, 'px') : convert($rightside-bottom-raw)
+  if unit($rightside-bottom) == ''
+    $rightside-bottom = unit($rightside-bottom, 'px')
 // fireworks
 $fireworks-zIndex = hexo-config('fireworks.zIndex') ? hexo-config('fireworks.zIndex') : 99999
 // Tag Plugins - Note

@@ -15,7 +15,6 @@ nav:
   logo: /img/tessera-logo.svg
   display_title: true
   display_post_title: true
-  fixed: false            # 遗留项：顶栏始终固定，只影响文章页 TOC 高度
 menu:        # 见「导航与菜单」
 social:      # 见「导航与菜单」
 ```
@@ -61,7 +60,7 @@ index_layout: 6             # 首页布局 1~7，见「首页」
 index_post_content:
   method: 3
   length: 500
-home_top:                   # 首页开屏模块，默认开启；完整字段与数组合并规则见「首页」
+home_top:                   # 首页开屏模块，默认开启；完整字段与数组覆盖规则见「首页」
   enable: true
 ```
 
@@ -122,7 +121,7 @@ footer:
 ## 右下角按钮 {#rightside}
 
 ```yaml
-rightside_bottom:               # 按钮距底部距离，填带单位的字符串（如 40px）；留空默认 40px
+rightside_bottom:               # 按钮距底部距离，写 40 或 '40px'；留空默认 40px
 rightside_scroll_percent: false # 返回顶部按钮显示滚动百分比
 rightside_config_animation: true # 设置按钮的齿轮旋转
 rightside_item_order:           # 按钮分组（进阶，谨慎修改）
@@ -132,10 +131,6 @@ rightside_item_order:           # 按钮分组（进阶，谨慎修改）
 ```
 
 `rightside_item_order` **不是排序**，而是把按钮分到两组：`hide` 收进「设置」面板，`show` 直接露出。可用值：`translate`、`darkmode`、`hideAside`、`toc`、`chat`、`comment`；默认 `hide` 为 `translate,darkmode,hideAside`，`show` 为 `toc,chat,comment`。同一个值不要重复。
-
-::: warning 单位
-`rightside_bottom` 必须写成带单位的字符串（如 `40px`）。直接写数字 `40` 会让 Stylus 的 `convert()` 收到数字类型并报错，导致构建失败。
-:::
 
 ## 简繁转换 translate
 
@@ -234,7 +229,6 @@ category_ui:              # 分类归档页 UI：填 index 用首页卡片样式
 tag_ui:                   # 标签归档页 UI：同上
 rounded_corners_ui: true
 text_align_justify: false
-mask: { header: true, footer: true }   # 遗留字段，当前版本不生效
 preloader: { enable: true, source: 1, pace_css_url: }
 enter_transitions: false
 display_mode: light       # 初始模式：light / dark

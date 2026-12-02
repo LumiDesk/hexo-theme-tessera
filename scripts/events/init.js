@@ -45,6 +45,30 @@ function loadDefaultConfig () {
 }
 
 /**
+ * Theme config arrays should be replaced by the site config, not merged by index.
+ * Hexo has already merged `_config.<theme>.yml` into `theme.config` by this point,
+ * so re-apply array values from the site override before defaults are merged in.
+ */
+function applyArrayOverrides (target, source) {
+  if (!source || typeof source !== 'object' || Array.isArray(source)) return
+
+  Object.keys(source).forEach(key => {
+    const value = source[key]
+    if (Array.isArray(value)) {
+      target[key] = value.slice()
+      return
+    }
+
+    if (value && typeof value === 'object') {
+      if (!target[key] || typeof target[key] !== 'object' || Array.isArray(target[key])) {
+        target[key] = {}
+      }
+      applyArrayOverrides(target[key], value)
+    }
+  })
+}
+
+/**
  * Process comment system configuration
  */
 function processCommentConfig (themeConfig) {
@@ -80,6 +104,7 @@ hexo.extend.filter.register('before_generate', () => {
   checkHexoEnvironment(hexo)
 
   const defaultConfig = loadDefaultConfig()
+  applyArrayOverrides(hexo.theme.config, hexo.config.theme_config)
   hexo.theme.config = deepMerge(defaultConfig, hexo.theme.config)
 
   processCommentConfig(hexo.theme.config)

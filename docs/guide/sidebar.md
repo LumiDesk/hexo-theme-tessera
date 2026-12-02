@@ -108,8 +108,6 @@ aside:
     sort_order:
 ```
 
-> `orderby: random` 在默认的 `color: false`（Hexo 内置标签云）下正常生效；`color: true` 时走主题自定义渲染，`random` 目前不会真正打乱顺序。
-
 ## 归档卡 `card_archives`
 
 ```yaml

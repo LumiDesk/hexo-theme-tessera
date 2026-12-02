@@ -37,7 +37,8 @@ const chartjs = (args, content) => {
   const renderedDesc = descContent ? hexo.render.renderSync({ text: descContent, engine: 'markdown' }).trim() : ''
 
   const descDOM = renderedDesc ? `<div class="chartjs-desc">${renderedDesc}</div>` : ''
-  const abreastClass = layout ? ' chartjs-abreast' : ''
+  const abreast = layout && layout !== 'false'
+  const abreastClass = abreast ? ' chartjs-abreast' : ''
   const widthStyle = width ? `data-width="${width}%"` : ''
 
   return `<div class="chartjs-container${abreastClass}" data-chartjs-id="${chartId}" ${widthStyle}>

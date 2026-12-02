@@ -16,7 +16,7 @@
 
 - 参数**空格分隔**，均可选：
   - `class` —— 颜色类，如 `info` / `success` / `warning` / `danger` 等（取决于你的样式约定）
-  - `icon` —— Font Awesome 图标类，需写成「字体族 + 图标」两个词（如 `fa-solid fa-lightbulb`）
+  - `icon` —— Font Awesome 图标类，如 `fa-solid fa-lightbulb` 或 `fa-lightbulb`
   - `style` —— `flat` / `modern` / `simple` / `disabled`，省略时用 [`note.style`](/config/reference#tag-plugins) 配置。`disabled` 只跳过颜色 / 背景样式，仍保留基础间距与内边距
 - 别名：`{% subnote %}...{% endsubnote %}` 用法相同。
 
@@ -190,7 +190,7 @@ graph LR
 ```
 
 - 参数**逗号分隔**，均可选：宽度（只填数字，单位是 %）、是否与说明并排、自定义图表 ID。
-- 并排开关填 `true` 开启，**不需要并排时请留空**（当前实现按真值判断，填 `false` 也会被当成开启）。
+- 并排开关填 `true` 开启、`false` 关闭（也可省略，默认不并排）。
 - `<!-- chart -->` 区块是必填的 Chart.js 配置（JSON）。
 
 ## score 乐谱

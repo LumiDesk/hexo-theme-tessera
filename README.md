@@ -29,7 +29,7 @@
 - **磨砂玻璃顶栏** — 全宽贴顶导航栏，菜单 / 搜索为胶囊药丸样式，悬停呈现磨砂折射高光
 - **标题滚动切换** — 下滑时博客标题与文章标题垂直滚动过渡，悬停反向显示「返回首页」
 - **Tessera 玻璃碎片背景** — 基于 Canvas 2D 的漂浮玻璃碎片场（零依赖、限帧省电），支持鼠标视差、滚动漂移、深浅色自适应（主题视觉签名）
-- **深色模式** — 跟随系统 / 定时 / 手动切换，全站配色随之翻转
+- **深色模式** — 跟随系统 / 深色 / 浅色三态切换，系统无明确偏好时按时间段回退，全站配色随之翻转
 - **首页开屏模块** — 标语卡 + 双行反向滚动图标墙 + 分类入口 + 推荐位
 - **自定义右键菜单** — 导航 / 复制 / 随机文章 / 昼夜切换，并支持选中文字、链接、图片的情境动作
 - **圆角 / 直角** 可切换，**响应式** 适配各种屏幕
@@ -48,7 +48,7 @@ note 提示框、tabs 选项卡、timeline 时间线、button 按钮、gallery �
 ### 搜索 · 评论 · 统计 · 特效
 - **搜索** — Algolia / 本地搜索 / DocSearch
 - **评论** — Disqus、Gitalk、Valine、Waline、Twikoo、Giscus、Artalk 等，支持同时启用两套
-- **统计与分析** — 不蒜子、Google Analytics、百度统计、Cloudflare、Microsoft Clarity、Umami
+- **统计与分析** — 不蒜子、Google Analytics、Google Tag Manager、百度统计、Cloudflare、Microsoft Clarity、Umami；另支持 Google AdSense 与手动广告位
 - **数学公式** — MathJax / KaTeX
 - **代码块** — 多套高亮主题、复制、语言标签、折叠、自动换行
 - **特效** — 彩带 / Canvas Nest 背景、鼠标点击特效、Preloader 加载动画、图片灯箱、懒加载

@@ -15,6 +15,9 @@ comments:
 
 `use` 可选值：`Disqus` / `Disqusjs` / `Livere` / `Gitalk` / `Valine` / `Waline` / `Utterances` / `Facebook Comments` / `Twikoo` / `Giscus` / `Remark42` / `Artalk`。
 
+- `count`：文章页顶部的评论数，开启 `lazyload` 后不再显示。
+- `card_post_count`：首页卡片上的评论数，目前支持 Disqus / Disqusjs / Valine / Waline / Twikoo / Facebook Comments / Remark42 / Artalk。
+
 同时启用两套：
 
 ```yaml
@@ -22,9 +25,13 @@ comments:
   use: Waline,Twikoo    # 逗号分隔，第一套默认显示
 ```
 
+::: warning 不要超过两套
+界面只提供「第一套 ↔ 第二套」的切换开关。写三个及以上时，后面的系统虽然会被渲染，但无法通过开关切换过去，实际不可用。
+:::
+
 ## 各系统配置
 
-每套评论系统在其同名节点下配置。下面是常用几种的关键字段，完整字段以 [`_config.yml`](https://github.com/LumiDesk/hexo-theme-tessera/blob/main/_config.yml) 为准。
+每套评论系统在对应节点下配置（如 `Facebook Comments` 对应 `facebook_comments`）。下面是常用几种的关键字段，完整字段以 [`_config.yml`](https://github.com/LumiDesk/hexo-theme-tessera/blob/main/_config.yml) 为准。
 
 ### Waline
 
@@ -79,6 +86,7 @@ valine:
   appKey:
   avatar: monsterid
   serverURLs:
+  bg:                   # 评论框背景图
   visitor: false
   option:
 ```
@@ -95,7 +103,18 @@ artalk:
 
 ### 其它
 
-`disqus` / `disqusjs` / `livere` / `utterances` / `facebook_comments` / `remark42` 各自在同名节点配置，字段含义参考各自官网与 `_config.yml` 注释。
+`disqus` / `disqusjs` / `livere` / `utterances` / `facebook_comments` / `remark42` 各自在对应节点配置：
+
+```yaml
+disqus: { shortname:, apikey: }          # apikey 供评论计数与「最新评论」卡使用
+disqusjs: { shortname:, apikey:, option: }
+livere: { uid: }
+utterances: { repo:, issue_term: pathname, light_theme:, dark_theme:, js:, option: }
+facebook_comments: { app_id:, user_id:, pageSize: 10, order_by: social, lang: en_US }
+remark42: { host:, siteId:, option: }
+```
+
+字段含义参考各自官网与 `_config.yml` 注释。
 
 ## 最新评论卡片
 

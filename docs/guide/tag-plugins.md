@@ -16,8 +16,8 @@
 
 - 参数**空格分隔**，均可选：
   - `class` —— 颜色类，如 `info` / `success` / `warning` / `danger` 等（取决于你的样式约定）
-  - `icon` —— Font Awesome 图标类（需以 `fa` 开头，如 `fa-solid fa-lightbulb`）
-  - `style` —— `flat` / `modern` / `simple` / `disabled`，省略时用 [`note.style`](/config/reference#tag-plugins) 配置
+  - `icon` —— Font Awesome 图标类，需写成「字体族 + 图标」两个词（如 `fa-solid fa-lightbulb`）
+  - `style` —— `flat` / `modern` / `simple` / `disabled`，省略时用 [`note.style`](/config/reference#tag-plugins) 配置。`disabled` 只跳过颜色 / 背景样式，仍保留基础间距与内边距
 - 别名：`{% subnote %}...{% endsubnote %}` 用法相同。
 
 ## tabs 选项卡
@@ -60,12 +60,13 @@
 
 - 参数**逗号分隔**：`url,text,icon,option`，均可选。
 - `option` 可组合：颜色（`default`/`blue`/`pink`/`red`/`purple`/`orange`/`green`）、`outline`、`center`、`block`、`larger`。
+- `center` 需要与 `block` 一起使用（`block center`）才会居中；单独写 `center` 不生效。
 
 示例：
 
 ```markdown
 {% btn https://github.com,访问 GitHub,fab fa-github,blue %}
-{% btn /about/,了解更多,,center larger %}
+{% btn /about/,了解更多,,block center larger %}
 ```
 
 ## label 文字高亮
@@ -74,8 +75,8 @@
 {% label 文字 颜色类 %}
 ```
 
-- 参数**空格分隔**：第一个是文字，第二个是颜色类（缺省 `default`）。
-- 渲染为 `<mark>` 高亮，常用类如 `default` / `blue` / `pink` / `red` / `green`（取决于样式约定）。
+- 参数**空格分隔**：第一个是文字，第二个是颜色类（缺省 `default`）。文字里**不要包含空格**，否则会被拆成多个参数。
+- 渲染为 `<mark>` 高亮，可用类：`default` / `blue` / `pink` / `red` / `purple` / `orange` / `green`。
 
 ## hide 隐藏 / 折叠
 
@@ -122,6 +123,9 @@
 {% gallery url,/data/photos.json,是否显示按钮 %}
 ```
 
+- 用法一的三个参数可省略，默认值依次为 `false` / `10` / `10`；用法二只需 `url` 和可选按钮开关（默认 `false`）。
+- `是否显示按钮` 控制「加载更多」按钮；总数上限与首屏数量用于分批渲染。
+
 配套的 `galleryGroup` 用于做相册入口卡（参数**空格分隔**）：
 
 ```markdown
@@ -148,7 +152,7 @@
 
 ## series 系列
 
-列出与当前文章同一系列的全部文章。需先开启 [`series.enable`](/config/reference#tag-plugins)，并在文章 front-matter 写 `series: 系列名`。
+列出与当前文章同一系列的全部文章。需先开启 [`series.enable`](/config/reference#tag-plugins)，并在文章 front-matter 写 `series: 系列名`。`series.number: false` 时输出无序列表（默认有序、带编号）。
 
 ```markdown
 {% series %}            <!-- 当前文章所属系列 -->
@@ -168,7 +172,7 @@ graph LR
 {% endmermaid %}
 ```
 
-第一参数可传一段 JSON 配置（可选）。也可通过 `mermaid.code_write: true` 直接用代码块书写 mermaid。
+第一参数可传一段 JSON 配置（可选，注意 JSON 里**不要有空格**，否则会被拆成多个参数）。也可通过 `mermaid.code_write: true` 直接用代码块书写 mermaid。
 
 ## chartjs 图表
 
@@ -185,12 +189,13 @@ graph LR
 {% endchartjs %}
 ```
 
-- 参数**逗号分隔**，均可选：宽度（百分比）、是否与说明并排（`true`/`false`）、自定义图表 ID。
+- 参数**逗号分隔**，均可选：宽度（只填数字，单位是 %）、是否与说明并排、自定义图表 ID。
+- 并排开关填 `true` 开启，**不需要并排时请留空**（当前实现按真值判断，填 `false` 也会被当成开启）。
 - `<!-- chart -->` 区块是必填的 Chart.js 配置（JSON）。
 
 ## score 乐谱
 
-需开启 [`abcjs.enable`](/config/reference#tag-plugins)，使用 [ABC 记谱法](https://abcnotation.com/)。
+需开启 [`abcjs.enable`](/config/reference#tag-plugins)，使用 [ABC 记谱法](https://abcnotation.com/)。`abcjs.per_page: false` 时，还需在页面 front-matter 写 `abcjs: true` 才会加载脚本。
 
 ```markdown
 {% score %}

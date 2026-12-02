@@ -5,7 +5,7 @@ Tessera 支持三种搜索方案，通过 `search.use` 选择一种，留空则�
 ```yaml
 search:
   use:               # algolia_search / local_search / docsearch
-  placeholder:        # 搜索框占位提示
+  placeholder:        # 搜索框占位提示（三种方案通用；留空用内置文案）
 ```
 
 ## 本地搜索 local_search
@@ -37,8 +37,10 @@ search:
     pagination:
       enable: false
       hitsPerPage: 8
-    CDN:                     # 自定义 search.xml 的 CDN 地址
+    CDN:                     # 覆盖搜索数据文件地址（如 https://cdn.example.com/search.xml）
 ```
+
+`CDN` 是**完整地址**，会直接替换站点 `search.path`，不是 CDN 域名前缀。
 
 ## Algolia 搜索 algolia_search
 
@@ -51,7 +53,7 @@ search:
     hitsPerPage: 6           # 每页结果数
 ```
 
-Algolia 的 appId / apiKey / indexName 在**站点** `_config.yml` 的 `algolia` 节点配置（取决于你使用的索引插件）。
+Algolia 的 appId / apiKey / indexName 在**站点** `_config.yml` 的 `algolia` 节点配置（取决于你使用的索引插件）。主题同时支持用环境变量覆盖：`ALGOLIA_APP_ID`、`ALGOLIA_API_KEY`、`ALGOLIA_INDEX_NAME`（优先级高于站点配置），适合在部署平台保存密钥。
 
 ## DocSearch docsearch
 

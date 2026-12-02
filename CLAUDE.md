@@ -8,7 +8,7 @@
 
 1. **`docs/` VitePress 文档站** —— 只要改动了**配置字段、功能行为、页面类型、标签插件**，或任何用户可感知的能力，就要回到 `docs/` 确认对应文档是否需要新增 / 修正。新增配置项务必在文档里补上字段说明；删除或重命名功能也要同步删改。**文档站是面向用户的唯一权威使用说明，不能落后于代码。**
 2. **`README.md`** —— 涉及主题特色、必装 / 可选插件、安装步骤变化时同步更新。README 只保留「这是什么 + 特色 + 快速开始 + 指向文档」，技术细节都放在 `docs/`。
-3. **`TODO.md`** —— 发现遗留代码、潜在 bug、配置不一致等问题时，记录到根目录 `TODO.md` 向维护者汇报，不要默默忽略。
+3. **问题反馈** —— 发现遗留代码、潜在 bug、配置不一致等问题时，直接在当次会话中向维护者报告，不要默默忽略；项目不再维护单独的 TODO 文件。
 
 ## 这是什么
 
@@ -45,11 +45,11 @@
 ## 配置分层（重要）
 
 主题配置按以下顺序解析（后者覆盖前者）：
-1. `scripts/common/default_config.js` —— **主题默认值**的 JS 对象（默认值的真正来源）。
-2. `_config.yml` —— 有注释的、对外文档化的主题配置（镜像默认值）。
-3. 站点根目录的 `_config.<theme-dir>.yml`（如 `_config.tessera.yml`）—— 每个站点的覆盖配置；用户在这里定制，无需改动主题。
+1. `scripts/common/default_config.js` —— **代码侧兜底默认值**的 JS 对象，保证字段缺失时也有值。
+2. `_config.yml` —— 有注释的、对外文档化的主题配置。绝大多数字段与上一项一致，但 `home_top` 的示例数据（标语、图标墙、分类、推荐位）**只在这里**提供。
+3. 站点根目录的 `_config.<theme-dir>.yml`（如 `_config.tessera.yml`）—— 每个站点的覆盖配置；用户在这里定制，无需改动主题。Hexo 会把站点配置深合并进主题配置，`init.js` 再把第 1 层垫在底下；站点配置始终优先。
 
-合并逻辑在 `scripts/events/init.js`（用 `hexo-util` 的 `deepMerge`）。**改默认值时，`default_config.js` 和 `_config.yml` 两处都要同步改**，否则二者会漂移（当前已存在漂移，见 `TODO.md`）。同时别忘了第三件事：相关字段的说明要在 `docs/` 里同步更新。
+合并逻辑在 `scripts/events/init.js`（用 `hexo-util` 的 `deepMerge`）。注意数组是**按位置深合并**：站点配置里写更短的 `home_top.icons` / `home_top.category` 不会删掉主题示例的尾部项（详见 `docs/guide/homepage.md`）。**改默认值时，`default_config.js` 与 `_config.yml` 中同时存在的字段两处都要同步改**；只存在于 `_config.yml` 的示例数据不需要镜像。同时别忘了把相关字段的说明在 `docs/` 里同步更新。
 
 > 历史遗留：旧的 `tessera.yml`（放在 `_data/` 下）已废弃，`init.js` 检测到会直接报错，要求改用 `_config.tessera.yml`。
 

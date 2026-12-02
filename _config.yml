@@ -12,7 +12,7 @@ nav:
   logo: /img/tessera-logo.svg
   display_title: true
   display_post_title: true
-  # 是否固定导航栏
+  # 兼容旧配置保留：顶栏始终固定，该值目前只影响文章页 TOC 的最大高度
   fixed: false
 
 menu:
@@ -99,7 +99,7 @@ post_meta:
     tags: false
     label: true
   post:
-    # 可选: left（左对齐）/ center（居中）
+    # 遗留字段：可选 left（左对齐）/ center（居中），当前版本未实现，改后无效果
     position: left
     # 可选: created / updated / both
     date_type: both
@@ -251,6 +251,7 @@ aside:
   card_newest_comments:
     enable: false
     sort_order:
+    # 大于 10 或小于 1 时回退为 6
     limit: 6
     # 单位: 分钟，数据缓存到 localStorage
     storage: 10
@@ -267,8 +268,9 @@ aside:
     # 设为 0 显示全部
     limit: 40
     color: false
+    # 自定义配色数组，仅在 color: true 时生效
     custom_colors:
-    # 标签排序依据: random / name / length
+    # 标签排序依据: random / name / length（color: true 时 random 不生效）
     orderby: random
     # 排序方向: 1 升序; -1 降序
     order: 1
@@ -295,6 +297,7 @@ aside:
   card_webinfo:
     enable: true
     post_count: true
+    # 显示「最后更新」时间，实际取本次站点构建时间
     last_push_date: true
     sort_order:
     # 建站时间到现在的运行时长
@@ -306,7 +309,9 @@ aside:
 # 右下角按钮
 # --------------------------------------
 
-# 右下角按钮距离底部的距离（默认单位: px）
+# 右下角按钮距离底部的距离
+# 必须写成带单位的字符串，如 40px；留空默认 40px
+# 只写数字（如 40）会让 Stylus 的 convert() 报错，导致构建失败
 rightside_bottom:
 
 # 简繁中文转换
@@ -329,11 +334,12 @@ darkmode:
   # 切换深 / 浅色模式的按钮（点击在 跟随系统 / 深色 / 浅色 三态间循环）
   button: true
   # 「跟随系统」状态下系统无明确偏好时的回退方式
-  # autoChangeMode: 1  跟随系统设置；若系统不支持深色模式，则在 18:00 - 6:00 之间切换为深色
-  # autoChangeMode: 2  始终按时间段：在 18:00 - 6:00 之间切换为深色（忽略系统偏好）
+  # autoChangeMode: 1  跟随系统设置；若系统不支持深色模式，则按时间段切换为深色
+  # autoChangeMode: 2  始终按时间段切换为深色（忽略系统偏好）
   # autoChangeMode: false
   autoChangeMode: false
-  # 设置浅色模式的时间段，取值 0 ~ 24；不设置时默认为 6 和 18
+  # 深色时段边界，取值 0 ~ 24；hour <= start 或 hour >= end 时为深色
+  # 不设置时默认为 6 和 18，即 18:00 起至次日 7:00 前为深色
   start:
   end:
   # 检测到 Dark Reader 等浏览器改色插件时，在首页顶部显示可关闭的提示
@@ -342,6 +348,7 @@ darkmode:
 # 在「返回顶部」按钮上显示滚动百分比
 rightside_scroll_percent: false
 
+# 右下角按钮分组（不是排序）：hide 收进「设置」面板，show 直接显示
 # 不了解原理请勿修改以下设置
 # 可选: translate,darkmode,hideAside,toc,chat,comment
 # 同一个值不要重复
@@ -368,10 +375,12 @@ anchor:
 photofigcaption: false
 
 copy:
+  # 复制行为接管总开关；只有同时开启 copyright.enable 才会真正追加信息
   enable: true
-  # 在复制的内容后追加版权信息
+  # 在复制的内容后追加来源 / 作者信息
   copyright:
     enable: false
+    # 选中内容超过多少字才追加
     limit_count: 150
 
 # 需要安装 hexo-wordcount 插件
@@ -395,7 +404,7 @@ busuanzi:
 # --------------------------------------
 
 # 关于 per_page
-# 设为 true 时，每个页面都会加载 mathjax/katex 脚本
+# 设为 true 时，文章页与普通页面都会加载 mathjax/katex 脚本（首页、归档等不加载）
 # 设为 false 时，按需加载（在页面 front-matter 中添加 'mathjax: true' 或 'katex: true'）
 math:
   # 可选: mathjax, katex
@@ -442,6 +451,7 @@ search:
       enable: false
       # 每页搜索结果数量
       hitsPerPage: 8
+    # 覆盖搜索数据文件地址（填完整 URL），留空使用站点 search.path
     CDN:
 
   # Docsearch
@@ -495,7 +505,7 @@ comments:
 # https://disqus.com/
 disqus:
   shortname:
-  # 用于「最新评论」组件
+  # 评论计数与「最新评论」组件使用
   apikey:
 
 # Disqus 替代方案 —— 通过 Disqus API 渲染评论
@@ -661,14 +671,14 @@ umami_analytics:
 # https://www.googletagmanager.com/
 google_tag_manager:
   tag_id:
-  # 可选
+  # 可选，留空使用 https://www.googletagmanager.com
   domain:
 
 # --------------------------------------
 # 广告
 # --------------------------------------
 
-# Google Adsense
+# Google AdSense
 google_adsense:
   enable: false
   auto_ads: true
@@ -718,12 +728,11 @@ site_verification:
 #   blockquote_padding_color: "#49b1f5"
 #   blockquote_background_color: "#49b1f5"
 #   scrollbar_color: "#49b1f5"
-#   meta_theme_color_light: "ffffff"
+#   meta_theme_color_light: "#ffffff"
 #   meta_theme_color_dark: "#0d0d0d"
 
 # 分类页与标签页的界面样式
-# 可选: index - 同首页样式 / default - 同归档页样式
-# 留空或填 index
+# 可选: index - 同首页卡片样式 / default（或留空、其他值）- 同归档页样式
 category_ui:
 tag_ui:
 
@@ -733,7 +742,7 @@ rounded_corners_ui: true
 # 正文两端对齐（每行等宽）
 text_align_justify: false
 
-# 为页头和页脚添加遮罩
+# 遗留字段（早期全幅页头时期）：当前版本不生效，保留仅为兼容旧配置
 mask:
   header: true
   footer: true
@@ -780,7 +789,7 @@ blog_title_font:
 # 分割线图标设置
 hr_icon:
   enable: true
-  # Font Awesome 图标的 unicode 值，如 '\3423'
+  # Font Awesome 图标的 unicode 值，如 '\f0c4'
   icon:
   icon_top:
 
@@ -796,7 +805,7 @@ activate_power_mode:
 # --------------------------------------
 
 # Tessera 首页开屏模块（安知鱼风格 hero）
-# 首页开屏模块：标语卡 + 滚动图标墙 + 分类入口 + 推荐位（仅首页第一页显示）
+# 标语卡 + 滚动图标墙 + 分类入口 + 推荐位（仅首页第一页显示）
 home_top:
   enable: true
   title: 生活明朗
@@ -836,20 +845,20 @@ home_top:
       color: "#00add8"
     - icon: fab fa-php
       color: "#777bb4"
-  # 分类入口：建议 2-3 个；color 支持渐变
+  # 分类入口：建议 2-3 个；color 用作图标描边与悬停强调色（渐变只取第一个颜色值）
   category:
     - name: 技术
       path: /categories/
       icon: fas fa-dove
-      color: "linear-gradient(120deg, #425AEF, #7a8eff)"
+      color: "#425AEF"
     - name: 生活
       path: /categories/
       icon: fas fa-fire
-      color: "linear-gradient(120deg, #f65c2c, #ff9a52)"
+      color: "#f65c2c"
     - name: 随笔
       path: /categories/
       icon: fas fa-book
-      color: "linear-gradient(120deg, #0fb6a5, #4cd9b0)"
+      color: "#0fb6a5"
   # 推荐位横幅：image 不填则使用主题色渐变兜底
   banner:
     enable: true
@@ -895,7 +904,7 @@ canvas_fluttering_ribbon:
 # https://github.com/hustcc/canvas-nest.js
 canvas_nest:
   enable: false
-  # 线条颜色，默认 '0,0,0'；RGB 值: (R,G,B)（注意用 ',' 分隔）
+  # 线条颜色，RGB 值: (R,G,B)（注意用 ',' 分隔），当前默认 '0,0,255'
   color: '0,0,255'
   # 线条不透明度（0~1）
   opacity: 0.7
@@ -948,12 +957,14 @@ series:
   orderBy: 'title'
   # 排序方向: 1 升序; -1 降序
   order: 1
+  # true 使用有序列表（带编号）/ false 使用无序列表
   number: true
 
 # ABCJS —— ABC 乐谱记谱插件
 # https://github.com/paulrosen/abcjs
 abcjs:
   enable: false
+  # true 文章页 / 普通页都加载；false 仅 front-matter 带 abcjs: true 的页面加载
   per_page: true
 
 # Mermaid 流程图
@@ -993,11 +1004,12 @@ chartjs:
 # note —— Bootstrap Callout 提示框
 note:
   # note 标签样式可选值:
-  #  - simple    bs-callout 旧版警告样式（默认）
+  #  - simple    bs-callout 旧版警告样式
   #  - modern    bs-callout 新版（v2-v3）警告样式
-  #  - flat      带背景的扁平样式，类似 Mozilla 或 StackOverflow
-  #  - disabled  禁用 note 标签的全部 CSS 样式导入
+  #  - flat      带背景的扁平样式，类似 Mozilla 或 StackOverflow（当前默认）
+  #  - disabled  跳过 note 的颜色 / 背景样式（仍保留基础间距与内边距）
   style: flat
+  # 是否显示默认的提示图标（单个 note 可用自定义 icon 覆盖）
   icons: true
   border_radius: 3
   # modern 与 flat 样式下背景的明度偏移（%）（modern: -12 | 12; flat: -18 | 6）
@@ -1019,6 +1031,8 @@ pjax:
 # 注入 css 与脚本（aplayer/meting 音乐播放器）
 aplayerInject:
   enable: false
+  # true 所有页面加载；false 仅 front-matter 带 aplayer: true 的页面加载
+  # 注意：Pjax 开启时始终加载（跳页后需要资源在场）
   per_page: true
 
 # Snackbar —— Toast 提示
@@ -1043,7 +1057,9 @@ lazyload:
   native: false
   # 指定懒加载范围（site 或 post）
   field: site
+  # 占位图路径；留空使用透明占位
   placeholder:
+  # 加载期间先模糊、完成后清晰；设置 placeholder 时不生效
   blur: true
 
 # PWA 渐进式网页应用
@@ -1051,7 +1067,10 @@ lazyload:
 # ---------------
 pwa:
   enable: false
+  # manifest.json 的路径（启用时必填）
   manifest:
+  # 可选：Windows 磁贴颜色（msapplication-TileColor）
+  theme_color:
   apple_touch_icon:
   favicon_32_32:
   favicon_16_16:

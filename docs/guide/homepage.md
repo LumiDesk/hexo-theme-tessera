@@ -17,7 +17,7 @@ index_layout: 6
 | `3` | 横向卡片：封面左右交替 |
 | `4` | 纵向卡片：封面在上，信息在下 |
 | `5` | 纵向卡片：信息叠在封面上（毛玻璃遮罩） |
-| `6` | **等高 CSS 网格**：两列，封面在上、信息在下，同行卡片自动等高（默认） |
+| `6` | **等高 CSS 网格**：封面在上、信息在下，同行卡片自动等高；默认两列，超宽屏（≥ 2000px）三列（默认布局） |
 | `7` | **JS 瀑布流**：信息叠在封面上 |
 
 ::: tip 实现说明
@@ -58,7 +58,7 @@ cover:
 ```
 
 - **`random_cover_dir`** —— 随机封面目录，是**站点 `source/` 下的相对路径**。例如 `img/cover` 对应 `<博客根目录>/source/img/cover/`。把图片丢进该目录即可：未设置 `cover` 的文章会从中随机取一张，**优先级高于 `default_cover`**。
-- 随机算法带防重复机制（避免相邻文章撞同一张图）。
+- 随机算法带防重复机制：会避开最近 3 篇文章刚用过的图（随机池不足 4 张时自动缩短回溯深度）。
 - 在文章 front-matter 写 `cover: false` 可显式禁用该文章封面。
 - 支持的图片格式：`png` / `jpg` / `jpeg` / `gif` / `svg` / `webp` / `avif`。
 
@@ -88,12 +88,12 @@ home_top:
     - icon: fab fa-react
       color: "#61dafb"
     # …更多
-  # 分类入口：建议 2-3 个；color 支持渐变
+  # 分类入口：建议 2-3 个；color 用作强调色（渐变只取第一个颜色）
   category:
     - name: 技术
       path: /categories/
       icon: fas fa-dove
-      color: "linear-gradient(120deg, #425AEF, #7a8eff)"
+      color: "#425AEF"
   # 推荐位横幅：image 不填则使用主题色渐变兜底
   banner:
     enable: true
@@ -110,11 +110,19 @@ home_top:
 | `title` / `subTitle` | 左侧标语卡的主 / 副标题 |
 | `siteText` | 标语卡上的小号大写标识 |
 | `icons[]` | 图标墙，每项 `{ icon: Font Awesome 类, color: 底色 }`；奇偶项自动分成两行，反向滚动 |
-| `category[]` | 分类入口卡，每项 `{ name, path, icon, color }`，`color` 支持渐变 |
+| `category[]` | 分类入口卡，每项 `{ name, path, icon, color }`；`color` 用作图标描边与悬停强调色（渐变只取第一个颜色值） |
 | `banner` | 右侧推荐位 `{ enable, tips, title, image, link, button }`；`image` 留空时用主题色渐变兜底 |
 
 ::: tip 默认值提示
-`home_top.enable` 默认**开启**，并自带一套示例数据（标语、图标墙、分类、推荐位）。请在 `_config.tessera.yml` 中替换成你自己的内容；若不需要开屏模块，把它设为 `false` 即可。
+`home_top.enable` 默认**开启**，并自带一套示例数据（标语、图标墙、分类、推荐位）。示例数据写在主题的 `_config.yml` 里，请在 `_config.tessera.yml` 中替换成你自己的内容；若不需要开屏模块，把它设为 `false` 即可。
+:::
+
+::: warning 自定义数组时的合并规则
+Hexo 的主题配置是**深合并**，数组按位置合并而不是整体替换：`icons` / `category` 写得比示例短时，未覆盖到的尾部示例项仍会保留。这不是缓存问题，`hexo clean` 也不会改变它。
+
+- 逐项**覆盖**示例：按位置提供同样长度的数组（当前示例为 icons 16 项、category 3 项）。
+- **清空**某一组：把它显式设为 `null`（如 `icons:`），模板会按空数组处理。
+- 想得到「比示例短的自定义列表」：目前只能临时修改主题的 `_config.yml` 示例数组（升级主题时会被覆盖）。
 :::
 
 ## 文章封面的呈现方式

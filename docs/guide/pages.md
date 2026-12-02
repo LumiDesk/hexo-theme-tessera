@@ -17,7 +17,7 @@
 
 把页面 `type` 设为 `about`，即采用**开放式个人主页布局**：自动隐去外层卡片，正文上方渲染一个个人信息区（头像、名字、技能标签、社交图标）与无边框数据栏，正文以居中阅读宽度直接呈现。建议同时设置 `aside: false` 让关于内容独占整页。
 
-`about` 各字段均为可选，按需填写；正文照常用 Markdown 书写。
+`about` 各字段均为可选，按需填写；正文照常用 Markdown 书写。注意个人信息区只有在提供了 `avatar` / `name` / `description` / `skills` **至少一项**时才会渲染；`tip` 和 `social` 位于该区内部，单独填写它们不会显示（`stats` 是独立的数据栏，不受此限制）。
 
 ```yaml
 ---
@@ -49,7 +49,7 @@ about:
 | --- | --- |
 | `avatar` | 头像图片；加载失败时回退到 `error_img.flink` |
 | `tip` | 头像上方的一句问候 |
-| `name` | 显示名（缺省用站点 `author`） |
+| `name` | 显示名；不填则不渲染名字（头像的 `alt` 会回退到站点 `author`） |
 | `description` | 个人简介 |
 | `skills` | 技能标签数组，渲染成一排 pill |
 | `social` | 对象，键为标题、值为 `链接 \|\| 图标类`；图标省略时显示标题文字 |
@@ -108,7 +108,7 @@ random: true                  # 是否打乱链接顺序
 ```
 
 ::: tip random 行为
-当配置了 `flink_url` 或 `random: true` 时，走客户端渲染分支；**只要 `random` 不等于 `true`，每组内的链接顺序都会被随机打乱**（用 `random: true` 反而保持原顺序——这是当前实现的特性，留意一下）。头像加载失败统一回退到 `error_img.flink`。
+当配置了 `flink_url` 或 `random: true` 时，走客户端渲染分支。`random: true` 会**打乱每组内的链接顺序**；不设置（或设为 `false`）则保持 YAML / JSON 中的原始顺序。头像加载失败统一回退到 `error_img.flink`。
 :::
 
 友情链接名称、描述、头像和链接会经过 HTML 转义与协议校验；不受支持的链接协议会被丢弃。外部 JSON 只应来自你信任的来源。
@@ -128,7 +128,7 @@ random: true                  # 是否打乱链接顺序
 
 ## 说说页 {#shuoshuo}
 
-把 `type` 设为 `shuoshuo`，得到一个分页的短动态流（每页 8 条），每条可单独开关评论。
+把 `type` 设为 `shuoshuo`，得到一个分页的短动态流（每页 8 条）。配置了评论系统时，带 `key` 的条目会各自出现一个评论按钮，可单独展开评论。
 
 ### 数据来源：`_data/shuoshuo.yml`
 
@@ -152,7 +152,7 @@ random: true                  # 是否打乱链接顺序
 ---
 title: 说说
 type: shuoshuo
-comments: true        # 是否允许逐条加载评论（需已配置评论系统）
+comments: true        # 默认开启；设为 false 关闭逐条评论按钮（需已配置评论系统）
 limit:                # 可选：限制显示条数
   type: num           # num（按数量）/ date（按日期）
   value: 50           # type 为 num 时是条数；为 date 时是起始日期，如 2026-01-01
@@ -194,12 +194,12 @@ type: categories
 ```
 
 ::: tip 与归档页 UI 的区别
-这里的标签墙 / 分类墙是「汇总页」。点进某个具体标签 / 分类后看到的**归档列表页**，其外观由 [`tag_ui` / `category_ui`](/config/reference#beautify) 控制（`index` = 同首页卡片样式，`default` = 同归档页样式）。
+这里的标签墙 / 分类墙是「汇总页」。点进某个具体标签 / 分类后看到的**归档列表页**，其外观由 [`tag_ui` / `category_ui`](/config/reference#beautify) 控制：填 `index` 用首页卡片样式；填 `default`、留空或其他值都用归档页样式。
 :::
 
 ## 404 页 {#page-404}
 
-404 页用 [`error_404`](/config/reference) 配置渲染（背景图、副标题）。`error_404.enable` **默认开启**，主题会自动生成 `404.html`，**你通常不需要手动建页面**——本地用 `hexo server` 时访问不存在的路径会自动回退到它，部署到 GitHub Pages / Netlify 等静态托管时也会自动展示。
+404 页用 [`error_404`](/config/reference) 配置渲染（背景图、副标题）。`error_404.enable` **默认开启**，主题会自动生成 `404.html`，**你通常不需要手动建页面**。
 
 ```yaml
 error_404:
@@ -208,11 +208,8 @@ error_404:
   background: /img/error-page.png
 ```
 
-如果想自定义 404 页的正文内容，也可以手动建一个 `type: 404` 的页面：
+### 本地预览与托管行为 {#page-404-hosting}
 
-```yaml
----
-title: 404
-type: 404
----
-```
+- **GitHub Pages / Netlify / Cloudflare Pages** 等静态托管会在路径不存在时自动使用 `404.html`。
+- **`hexo server` 不会自动回退**：访问不存在的路径得到的是服务器的默认 404 响应。想预览主题的 404 页，请直接访问生成的 `/404.html`。
+- 手动创建 `type: 404` 的页面只会复用上面 `error_404` 的图片与副标题，**页面正文不会渲染**；要改文案请改 `error_404.subtitle`，要换图请改 `error_404.background`。

@@ -29,7 +29,7 @@ microsoft_clarity:
 # Google Tag Manager
 google_tag_manager:
   tag_id:
-  domain:
+  domain:                  # 可选，默认 https://www.googletagmanager.com
 ```
 
 ### Umami
@@ -39,14 +39,14 @@ google_tag_manager:
 ```yaml
 umami_analytics:
   enable: false
-  serverURL:              # 自托管时填实例地址
+  serverURL:              # 自托管时填实例地址；Umami Cloud 留空
   script_name: script.js
   website_id:
   option:
   UV_PV:
-    site_uv: false
-    site_pv: false
-    page_pv: false
+    site_uv: false        # 显示在侧栏「网站信息」卡
+    site_pv: false        # 显示在侧栏「网站信息」卡
+    page_pv: false        # 显示在文章页元信息（仅文章页）
     token:                # Umami Cloud 的 API key / 自托管的 token
 ```
 
@@ -94,3 +94,5 @@ structured_data:
   enable: false
   alternate_name:       # 站点别名数组
 ```
+
+`structured_data` 开启后：文章页输出 `BlogPosting`，首页输出 `WebSite`（仅在站点部署在根路径时）；其他页面不输出。

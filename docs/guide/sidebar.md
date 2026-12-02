@@ -1,6 +1,6 @@
 # 侧边栏
 
-侧边栏（aside）由若干玻璃卡片组成。所有配置都在 `aside` 节点下。
+侧边栏（aside）由若干描边卡片组成。所有配置都在 `aside` 节点下。
 
 ## 总开关
 
@@ -71,13 +71,13 @@ aside:
 
 ## 最新评论 `card_newest_comments`
 
-需配合对应评论系统使用。
+需配合对应评论系统使用（`Livere` / `Facebook Comments` / `Giscus` 不支持此卡片）。
 
 ```yaml
 aside:
   card_newest_comments:
     enable: false
-    limit: 6
+    limit: 6          # 显示数量；大于 10 或小于 1 时会回退为 6
     storage: 10       # 缓存分钟数，写入 localStorage 减少请求
     avatar: true      # 是否显示评论者头像
     sort_order:
@@ -102,11 +102,13 @@ aside:
     enable: true
     limit: 40         # 显示数量，0 为全部
     color: false      # 是否给标签随机上色
-    custom_colors:    # 自定义配色数组（设置后覆盖随机色）
+    custom_colors:    # 自定义配色数组（仅在 color: true 时生效，覆盖随机色）
     orderby: random   # 排序依据：random / name / length
     order: 1          # 1 升序 / -1 降序
     sort_order:
 ```
+
+> `orderby: random` 在默认的 `color: false`（Hexo 内置标签云）下正常生效；`color: true` 时走主题自定义渲染，`random` 目前不会真正打乱顺序。
 
 ## 归档卡 `card_archives`
 
@@ -123,7 +125,7 @@ aside:
 
 ## 系列卡 `card_post_series`
 
-在文章页显示当前文章所属系列的其它文章（需文章 front-matter 设置 `series`）。
+在文章页显示当前文章所属系列的**全部文章（含当前文章本身）**，需文章 front-matter 设置 `series`。
 
 ```yaml
 aside:
@@ -141,7 +143,7 @@ aside:
   card_webinfo:
     enable: true
     post_count: true        # 显示文章总数
-    last_push_date: true    # 显示最后更新时间
+    last_push_date: true    # 显示「最后更新」时间（实际取本次站点构建时间）
     sort_order:
     runtime_date:           # 建站日期，填了才显示「已运行 N 天」，如 2025/01/01 00:00:00
 ```

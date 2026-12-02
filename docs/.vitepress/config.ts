@@ -4,7 +4,7 @@ import { defineConfig } from 'vitepress'
 export default defineConfig({
   lang: 'zh-CN',
   title: 'Tessera',
-  description: 'Hexo 玻璃拟态主题使用文档',
+  description: '简洁卡片式 Hexo 主题 Tessera 的使用文档',
   // 部署到 GitHub Pages 项目站点时，按需改成 '/hexo-theme-tessera/'
   base: '/',
   lastUpdated: true,

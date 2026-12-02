@@ -1,6 +1,6 @@
 # 外观与特效
 
-本页汇总主题的视觉与交互相关配置：深色模式、圆角、3D 背景、加载动画、右键菜单、鼠标 / 背景特效、字体与配色。
+本页汇总主题的视觉与交互相关配置：深色模式、圆角、玻璃碎片背景、加载动画、右键菜单、鼠标 / 背景特效、字体与配色。
 
 ## 深色模式 `darkmode`
 
@@ -9,8 +9,8 @@ darkmode:
   enable: true
   button: true            # 是否显示右下角切换按钮
   autoChangeMode: false   # 「跟随系统」无明确系统偏好时的回退方式
-  start:                  # 浅色模式开始时间（0-24），默认 6
-  end:                    # 浅色模式结束时间（0-24），默认 18
+  start:                  # 深色时段边界（0-24），默认 6
+  end:                    # 深色时段边界（0-24），默认 18
   extension_notice: true  # 检测到 Dark Reader 等改色插件时，首页顶部提示
 ```
 
@@ -25,10 +25,12 @@ darkmode:
 
 | 值 | 行为 |
 | --- | --- |
-| `1` 或 `false` | 优先跟随系统；系统无偏好时，按 18:00–6:00 切深色 |
-| `2` | 忽略系统偏好，始终按时间段（默认 18:00–6:00）切深色 |
+| `1` 或 `false` | 优先跟随系统；系统无偏好时，按时间段切深色（默认 18:00–次日 7:00 前） |
+| `2` | 忽略系统偏好，始终按时间段切深色（默认同上） |
 
-首屏的初始 `data-theme` 由 [`display_mode`](/config/reference#beautify)（`light` / `dark`）占位，随后由内联脚本按上述规则在绘制前修正，避免闪烁。深色模式下，3D 背景、玻璃卡片等都会切换配色。
+时间段按整点小时比较：`hour <= start` 或 `hour >= end` 时为深色。默认 `start = 6`、`end = 18`，即 18:00 起算深色，一直到次日 6:59；7:00 起恢复浅色。
+
+首屏的初始 `data-theme` 由 [`display_mode`](/config/reference#beautify)（`light` / `dark`）占位，随后由内联脚本按上述规则在绘制前修正，避免闪烁。深色模式下，玻璃碎片背景、卡片等都会切换配色。
 
 ### 改色插件提示
 
@@ -39,10 +41,11 @@ darkmode:
 ```yaml
 rounded_corners_ui: true     # UI 元素是否使用圆角（false 为直角）
 text_align_justify: false    # 正文是否两端对齐
-mask:
-  header: true               # 页头加遮罩
-  footer: true               # 页脚加遮罩
 ```
+
+::: warning 遗留字段
+`mask.header` / `mask.footer` 仍出现在主题 `_config.yml` 中，但它们是早期全幅页头时期的遗留项，**当前版本不生效**；页脚的渐隐效果是固定样式，不受配置控制。
+:::
 
 ## 加载动画 `preloader`
 
@@ -89,12 +92,15 @@ rightmenu:
 
 按住 `Ctrl` 右键可呼出系统原生菜单；在输入框中右键也会回退到系统菜单。
 
-## 加载条与进度
+## 右下角按钮与页面过渡
 
 ```yaml
-rightside_scroll_percent: false   # 返回顶部按钮上是否显示滚动百分比
+rightside_scroll_percent: false   # 返回顶部按钮上是否显示滚动百分比（滚动到 95% 后隐藏）
+rightside_config_animation: true  # 设置按钮的齿轮是否旋转
 enter_transitions: false          # 页面进入过渡动画
 ```
+
+右下角按钮的分组见 [`rightside_item_order`](/config/reference#rightside)；圆角、对齐等排版项见本页开头的「圆角与排版」。
 
 ## 鼠标点击特效
 
@@ -102,6 +108,7 @@ enter_transitions: false          # 页面进入过渡动画
 # 烟花
 fireworks:
   enable: false
+  zIndex: 9999
   mobile: false
 # 爱心
 click_heart:
@@ -153,7 +160,7 @@ canvas_nest:
 ```
 
 ::: warning 注意
-背景特效（彩带 / Canvas Nest）与 [3D 背景 `bg_3d`](#tessera-3d-背景-bg-3d) 都会占据背景层，通常只启用其一，避免视觉冲突与性能浪费。
+背景特效（彩带 / Canvas Nest）与[玻璃碎片背景 `bg_3d`](#tessera-玻璃碎片背景-bg-3d) 都会占据背景层，通常只启用其一，避免视觉冲突与性能浪费。
 :::
 
 ## 图片预览与灯箱 `lightbox`
@@ -165,7 +172,7 @@ canvas_nest:
 - 放大后按住拖拽平移、双击切换缩放；
 - `Esc`、点击背景或关闭按钮退出。
 
-如需更换为第三方灯箱（缩略图轮播、旋转翻转等更多功能），可指定 `fancybox` 或 `medium_zoom`（需在 CDN 中启用对应资源）：
+如需更换为第三方灯箱（缩略图轮播、旋转翻转等更多功能），可指定 `fancybox` 或 `medium_zoom`（资源由主题的 CDN 设置统一提供，无需额外开启）：
 
 ```yaml
 # 留空：使用内置图片预览（推荐）
@@ -176,7 +183,7 @@ lightbox:
 > 给图片加 `no-lightbox` 或 `no-preview` 类，或把图片包进 `<a>` 链接，即可跳过预览。
 
 ::: tip 图片加载动画
-正文图片在懒加载尚未完成时，会显示一段居中的 SVG 环形加载动画占位，避免「网速慢时一片空白、误以为没有图片」。该行为随懒加载（`lazyload`）自动生效，无需额外配置。
+正文图片在懒加载尚未完成时，会显示一段居中的 SVG 环形加载动画占位，避免「网速慢时一片空白、误以为没有图片」。该行为在 `lazyload.enable: true` 且 `lazyload.native: false`（使用 vanilla-lazyload）时自动生效；改用浏览器原生懒加载（`native: true`）则没有这层占位。
 :::
 
 ## 字体与配色
@@ -184,22 +191,26 @@ lightbox:
 ```yaml
 # 全局字体
 font:
-  global_font_size:
-  code_font_size:
-  font_family:
+  global_font_size:          # 带单位的字符串，如 '15px'
+  code_font_size:            # 带单位的字符串，如 '14px'
+  font_family:               # 字体族列表，如 "'PingFang SC', sans-serif"
   code_font_family:
 # 站点标题字体
 blog_title_font:
-  font_link:
+  font_link:                 # 需要额外加载的字体 CSS 地址
   font_family:
 # 分割线图标
 hr_icon:
   enable: true
-  icon:        # Font Awesome unicode，如 '\f0c1'
-  icon_top:
+  icon:                      # Font Awesome unicode，如 '\f0c4'
+  icon_top:                  # 带单位的字符串，如 '-10px'
 ```
 
-主题配色可通过 `theme_color` 覆盖（注意颜色值必须用**双引号**包裹，否则会报错）：
+::: tip 单位
+`font.*` 的尺寸、`hr_icon.icon_top` 这类长度值必须写成**带单位的字符串**（`'16px'`）；只写数字或带数字的字符串可能让 Stylus 编译失败或输出无效 CSS。
+:::
+
+主题配色可通过 `theme_color` 覆盖（注意颜色值必须用**双引号**包裹，`#` 在 YAML 里是注释起始符）：
 
 ```yaml
 theme_color:
@@ -214,6 +225,8 @@ theme_color:
   code_foreground: "#F47466"
   code_background: "rgba(27, 31, 35, .05)"
   toc_color: "#00c4b6"
+  blockquote_padding_color: "#49b1f5"
+  blockquote_background_color: "#49b1f5"
   scrollbar_color: "#49b1f5"
   meta_theme_color_light: "#ffffff"
   meta_theme_color_dark: "#0d0d0d"

@@ -47,7 +47,6 @@ EXCLUDES=(
   ".github"
   ".vscode"
   "CLAUDE.md"
-  "TODO.md"
 )
 
 echo "源目录 : $REPO_ROOT"

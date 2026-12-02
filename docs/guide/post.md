@@ -12,9 +12,11 @@ toc:
   page: false           # 普通页面是否显示 TOC
   number: true          # 是否为标题自动编号
   expand: false         # 是否默认展开全部层级
-  style_simple: false   # 简洁样式（仅文章）
+  style_simple: false   # 简洁模式（仅文章）：true 时侧栏只保留 TOC，隐藏作者卡、公告、最近文章等
   scroll_percent: true  # 是否显示阅读进度百分比
 ```
+
+单篇文章可在 front-matter 用 `toc` / `toc_number` / `toc_expand` / `toc_style_simple` 覆盖上述全局设置（布尔值）。
 
 ## 文章元信息 `post_meta`
 
@@ -29,13 +31,16 @@ post_meta:
     tags: false
     label: true         # 是否显示「发表于 / 更新于」等文字标签
   post:                 # 文章页
-    position: left      # left / center 元信息对齐
     date_type: both
     date_format: date
     categories: true
     tags: true
     label: true
 ```
+
+::: warning 遗留字段
+`post_meta.post.position`（元信息 `left` / `center` 对齐）仍存在于配置文件中，但**当前版本没有实现**，改它不会有任何效果。
+:::
 
 ## 版权声明 `post_copyright`
 
@@ -54,7 +59,7 @@ post_copyright:
 
 ## 相关文章 `related_post`
 
-根据标签 / 分类智能推荐相关文章。
+按**共同标签**推荐相关文章：与当前文章共享标签越多越靠前（不参考分类）；当前文章没有标签时不显示。
 
 ```yaml
 related_post:
@@ -130,9 +135,17 @@ categories: 技术
 tags: [Hexo, 前端]
 cover: /img/cover.jpg     # 封面，省略则按 cover 配置随机；cover: false 关闭本文封面
 description: 自定义摘要文字
-comments: true            # 是否开启评论
-toc: true                 # 覆盖全局 TOC 设置
+comments: true            # 是否开启评论（false 关闭）
+aside: true               # 是否显示侧栏（false 关闭）
+toc: true                 # 覆盖全局 TOC 设置（false 关闭）
+toc_number: true          # 覆盖 toc.number
+toc_expand: false         # 覆盖 toc.expand
+toc_style_simple: false   # 覆盖 toc.style_simple
+highlight_shrink: true    # 覆盖 code_blocks.shrink（全局为 none 时忽略）
+copyright: true           # 是否显示版权声明（false 关闭）
+noticeOutdate: true       # 是否显示过期提醒（false 关闭）
 series: 我的系列           # 加入某个系列（配合 series 标签）
+aplayer: true             # 页面级播放器标记（aplayerInject 开启且 Pjax 关闭时用于按页加载）
 mathjax: true             # 本文加载 MathJax（当 math.per_page: false 时）
 katex: true               # 本文加载 KaTeX
 ---

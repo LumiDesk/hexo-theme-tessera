@@ -31,7 +31,8 @@ module.exports = {
     index_enable: true,
     aside_enable: true,
     archives_enable: true,
-    default_cover: null
+    default_cover: null,
+    random_cover_dir: 'img/cover'
   },
   error_img: {
     flink: '/img/friend_404.gif',
@@ -568,6 +569,7 @@ module.exports = {
   pwa: {
     enable: false,
     manifest: null,
+    theme_color: null,
     apple_touch_icon: null,
     favicon_32_32: null,
     favicon_16_16: null,

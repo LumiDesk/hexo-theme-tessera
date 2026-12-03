@@ -40,9 +40,10 @@ code_blocks:
 
 # 社交媒体链接
 # 格式:
-#   图标: 链接 || 描述 || 颜色
+#   图标: 链接 || 描述 || 浅色 || 深色
+#   颜色只写一个时深浅色共用；深色省略时沿用浅色；都不写则跟随主题文字色
 social:
-  # fab fa-github: https://github.com/xxxxx || Github || '#24292e'
+  # fab fa-github: https://github.com/xxxxx || Github || '#24292e' || '#f0f6fc'
   # fas fa-envelope: mailto:xxxxxx@gmail.com || Email || '#4a7dbe'
 
 # --------------------------------------

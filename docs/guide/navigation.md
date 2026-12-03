@@ -48,11 +48,11 @@ menu:
 
 ## 社交图标 `social`
 
-显示在侧栏作者卡中的社交链接。格式为 `图标: 链接 || 描述 || 颜色`：
+显示在侧栏作者卡中的社交链接。格式为 `图标: 链接 || 描述 || 浅色 || 深色`：
 
 ```yaml
 social:
-  fab fa-github: https://github.com/xxxxx || Github || '#24292e'
+  fab fa-github: https://github.com/xxxxx || Github || '#24292e' || '#f0f6fc'
   fas fa-envelope: mailto:xxxxxx@gmail.com || Email || '#4a7dbe'
   fab fa-twitter: https://twitter.com/xxxxx || Twitter || '#1da1f2'
 ```
@@ -62,7 +62,15 @@ social:
 | 键（`fab fa-github`） | Font Awesome 图标类 |
 | 第 1 段 | 链接地址 |
 | 第 2 段 | 鼠标悬停提示 / 无障碍描述 |
-| 第 3 段 | 图标颜色（**注意颜色值用引号包起来**，如 `'#24292e'`；否则 `#` 会被 YAML 当作注释，颜色失效） |
+| 第 3 段 | 浅色模式下的图标颜色 |
+| 第 4 段 | 深色模式下的图标颜色（可省略） |
+
+颜色规则：
+
+- 只写第 3 段时，浅色 / 深色共用这一个颜色，旧配置无需改动；
+- 第 4 段省略或留空时，深色沿用第 3 段的颜色；
+- 两段都不写时，图标继承作者卡的文字颜色；
+- **颜色值用引号包起来**，如 `'#24292e'`；否则 `#` 会被 YAML 当作注释，颜色失效。
 
 ## 相关阅读
 

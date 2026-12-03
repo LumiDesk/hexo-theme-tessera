@@ -147,6 +147,10 @@ if hexo-config('darkmode.enable') || hexo-config('display_mode') == 'dark'
     #aside-content .aside-list > .aside-list-item:not(:last-child)
       border-bottom: 1px dashed alpha(#FFFFFF, .1)
 
+    // 社交图标：深色由 social 配置的第 4 段注入，未配置时沿用浅色 / 文字色
+    #aside-content .card-info .card-info-social-icons i
+      color: var(--social-color-dark, var(--social-color-light, inherit))
+
     // Gitalk
     #gitalk-container
       filter: brightness(.8)

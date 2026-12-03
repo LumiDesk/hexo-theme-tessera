@@ -1,8 +1,11 @@
 each url, icon in theme.social
   -
-    const [link, title, color] = url.split('||').map(i => trim(i))
+    const [link, title, lightColor, darkColor] = url.split('||').map(i => trim(i))
     const href = url_for(link)
-    const iconStyle = color ? `color: ${color.replace(/[\'\"]/g, '')};` : ''
+    // 第 3 段为浅色、第 4 段为深色；只写一个时深浅色共用，都不写则继承主题文字色
+    const socialLight = (lightColor || darkColor || '').replace(/[\'\"]/g, '')
+    const socialDark = (darkColor || lightColor || '').replace(/[\'\"]/g, '')
+    const iconStyle = socialLight ? `--social-color-light:${socialLight};--social-color-dark:${socialDark};` : ''
     const iconTitle = title || ''
   a.social-icon(href=href target="_blank" title=iconTitle)
     i(class=icon style=iconStyle)

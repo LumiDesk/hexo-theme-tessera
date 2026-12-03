@@ -49,6 +49,8 @@
         font-size: 1.4em
 
       i
+        // 浅色由 social 配置的第 3 段注入；未配置时继承文字色
+        color: var(--social-color-light, inherit)
         transition: all .3s
 
         &:hover

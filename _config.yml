@@ -232,6 +232,7 @@ aside:
     # 作者卡头像（留空则使用全局 avatar.img）
     avatar:
     description:
+    # 关注按钮：文案 / 图标 / 链接均可自定义，icon 填 Font Awesome 类名
     button:
       enable: true
       icon: fab fa-github

@@ -203,11 +203,15 @@
     font-weight: bold
 
   .menus_items
-    display: inline
+    // 搜索按钮与菜单项同为 flex 子项、统一按中线对齐；
+    // 若沿用 inline 基线对齐，菜单文字会被行高整体压低，右侧搜索图标看起来偏上
+    display: flex
+    align-items: center
 
     .menus_item
       position: relative
-      display: inline-block
+      display: flex
+      align-items: center
       padding: 0
 
       &:hover
@@ -223,6 +227,8 @@
 
       .menus_item_child
         position: absolute
+        // 父级改为 flex 后，绝对定位子元素不再落在行盒下方，需显式贴到菜单项底部
+        top: 100%
         right: 0
         display: none
         margin-top: 8px
@@ -283,6 +289,10 @@
   #search-button
     display: inline-flex
     align-items: center
+    // 光学对齐：放大镜的圆形镜片偏在图标上半部，整枚按钮按几何中线摆正后
+    // 人眼仍觉得偏高；整体下移，让镜片视觉重心与菜单文字对齐
+    position: relative
+    top: 1.5px
 
   .site-page
     position: relative

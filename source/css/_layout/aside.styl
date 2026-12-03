@@ -57,20 +57,30 @@
           transform: rotate(360deg)
 
     #card-info-btn
-      display: block
+      // 图标与文字用 flex 居中：inline 基线对齐在 Firefox 下会把文字压低、图标显得偏高
+      display: flex
+      align-items: center
+      justify-content: center
+      min-height: 2.4em
       margin-top: 14px
       background-color: var(--card-info-btn-bg, var(--btn-bg))
       color: var(--btn-color)
       text-align: center
-      line-height: 2.4
+      line-height: 1
       addBorderRadius(7)
       @extend .btn-effects
+
+      i
+        // 光学对齐：图标墨迹在行盒里偏上，下移 1px 与文字视觉中心齐平
+        position: relative
+        top: 1px
 
       &:hover
         background-color: var(--card-info-btn-hover, var(--btn-hover-color))
 
       span
-        padding-left: 10px
+        // 间距交给 .btn-effects 的 i + span margin（6px），避免再叠加 10px 的 padding
+        padding-left: 0
 
   .item-headline
     padding-bottom: 6px

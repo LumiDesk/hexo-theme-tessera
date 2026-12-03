@@ -228,6 +228,8 @@ aside:
     category: true
   card_author:
     enable: true
+    # 作者卡头像（留空则使用全局 avatar.img）
+    avatar:
     description:
     button:
       enable: true

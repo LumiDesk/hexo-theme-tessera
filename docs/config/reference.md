@@ -118,6 +118,13 @@ footer:
 
 详见[侧边栏](/guide/sidebar)。
 
+```yaml
+aside:
+  card_author:
+    avatar:                 # 作者卡头像，留空则回退全局 avatar.img
+    description:            # 作者描述，留空则用站点 description
+```
+
 ## 右下角按钮 {#rightside}
 
 ```yaml

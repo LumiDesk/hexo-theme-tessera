@@ -35,12 +35,13 @@ aside:
 
 ## 作者卡 `card_author`
 
-显示头像、站点描述、社交图标和一个关注按钮。头像取自 [`avatar.img`](/config/reference#image)，社交图标取自顶层的 [`social`](/guide/navigation#社交图标-social) 配置。
+显示头像、站点描述、社交图标和一个关注按钮。头像默认取全局 [`avatar.img`](/config/reference#image)，可以用 `avatar` 单独指定作者卡头像，不影响全局 `avatar.img`（移动端抽屉头像仍取全局值）；社交图标取自顶层的 [`social`](/guide/navigation#社交图标-social) 配置。
 
 ```yaml
 aside:
   card_author:
     enable: true
+    avatar:                   # 作者卡头像，留空则回退全局 avatar.img
     description:              # 作者描述（留空则用站点 description）
     button:
       enable: true

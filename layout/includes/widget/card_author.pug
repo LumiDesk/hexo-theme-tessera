@@ -1,7 +1,9 @@
 if theme.aside.card_author.enable
+  //- 作者卡头像：card_author.avatar 单独指定；留空回退全局 avatar.img
+  - const cardAuthorAvatar = theme.aside.card_author.avatar || theme.avatar.img
   .card-widget.card-info.text-center
     .avatar-img
-      img(src=url_for(theme.avatar.img) onerror=`this.onerror=null;this.src='` + url_for(theme.error_img.flink) + `'` alt="avatar")
+      img(src=url_for(cardAuthorAvatar) onerror=`this.onerror=null;this.src='` + url_for(theme.error_img.flink) + `'` alt="avatar")
     .author-info-name= config.author
     .author-info-description!= theme.aside.card_author.description || config.description
 

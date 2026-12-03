@@ -126,6 +126,7 @@ module.exports = {
     },
     card_author: {
       enable: true,
+      avatar: null,
       description: null,
       button: {
         enable: true,

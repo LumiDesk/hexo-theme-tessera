@@ -48,9 +48,10 @@ aside:
       icon: fab fa-github
       text: Follow Me
       link: https://github.com/xxxxxx
+      color:                    # 按钮背景色（留空用主题蓝），悬停自动加深
 ```
 
-按钮的 `text`、`icon`、`link` 都可以自定义，不限于 GitHub：`icon` 填任意 Font Awesome 类名，`text` 是按钮文案，`link` 是跳转地址。例如改成 Bilibili：
+按钮的 `text`、`icon`、`link`、`color` 都可以自定义，不限于 GitHub：`icon` 填任意 Font Awesome 类名，`text` 是按钮文案，`link` 是跳转地址，`color` 是按钮背景色（留空时用主题蓝，浅色 / 深色模式都生效，悬停自动加深 12%），**颜色值用引号包起来**（如 `'#00A1D6'`），否则 `#` 会被 YAML 当作注释。例如改成 Bilibili：
 
 ```yaml
 aside:
@@ -58,8 +59,9 @@ aside:
     button:
       enable: true
       icon: fab fa-bilibili
-      text: 关注我
+      text: Bilibili
       link: https://space.bilibili.com/xxxxxx
+      color: '#00A1D6'
 ```
 
 ## 公告卡 `card_announcement`

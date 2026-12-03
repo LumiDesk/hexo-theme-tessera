@@ -238,6 +238,8 @@ aside:
       icon: fab fa-github
       text: Follow Me
       link: https://github.com/xxxxxx
+      # 按钮背景色（留空用主题蓝）；悬停自动加深
+      color:
   card_announcement:
     enable: true
     content: This is my Blog

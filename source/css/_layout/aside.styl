@@ -59,7 +59,7 @@
     #card-info-btn
       display: block
       margin-top: 14px
-      background-color: var(--btn-bg)
+      background-color: var(--card-info-btn-bg, var(--btn-bg))
       color: var(--btn-color)
       text-align: center
       line-height: 2.4
@@ -67,7 +67,7 @@
       @extend .btn-effects
 
       &:hover
-        background-color: var(--btn-hover-color)
+        background-color: var(--card-info-btn-hover, var(--btn-hover-color))
 
       span
         padding-left: 10px

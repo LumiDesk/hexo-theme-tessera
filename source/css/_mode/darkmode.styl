@@ -153,11 +153,11 @@ if hexo-config('darkmode.enable') || hexo-config('display_mode') == 'dark'
 
     // 作者卡关注按钮：深色沿用主题蓝（与浅色一致），避免 --btn-bg 的深灰底色与卡片糊在一起
     #aside-content .card-info #card-info-btn
-      background-color: $button-bg
+      background-color: var(--card-info-btn-bg, $button-bg)
       color: $button-color
 
       &:hover
-        background-color: $button-hover-color
+        background-color: var(--card-info-btn-hover, $button-hover-color)
 
     // Gitalk
     #gitalk-container

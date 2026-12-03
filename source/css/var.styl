@@ -88,6 +88,9 @@ $toc-active-color = #fff
 $button-color = #fff
 $button-hover-color = $themeColorEnable && hexo-config('theme_color.button_hover') ? convert(hexo-config('theme_color.button_hover')) : darken($theme-color, 12%)
 $button-bg = $theme-color
+// 作者卡关注按钮：可选自定义背景色（留空沿用主题按钮色），悬停自动加深
+$card-info-btn-color = hexo-config('aside.card_author.button.color') ? convert(hexo-config('aside.card_author.button.color')) : null
+$card-info-btn-hover = $card-info-btn-color ? darken($card-info-btn-color, 12%) : null
 $pseudo-hover = $button-hover-color
 // scrollbar
 $scrollbar-color = $themeColorEnable && hexo-config('theme_color.scrollbar_color') ? convert(hexo-config('theme_color.scrollbar_color')) : $theme-color

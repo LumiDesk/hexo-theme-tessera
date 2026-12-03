@@ -177,7 +177,9 @@
       position: absolute
       top: 0
       left: 0
-      display: inline-flex
+      // 两段文案叠在同一个网格单元：锚点宽度取较宽的一段，避免短标题把「返回首页」裁掉
+      display: inline-grid
+      grid-template-columns: max-content
       align-items: center
       height: 100%
       opacity: 0
@@ -327,25 +329,22 @@
           transform: scale(1.12)
 
   .nav-page-title
-    position: relative
     overflow: hidden
 
     & > :first-child,
     & > :last-child
+      grid-area: 1 / 1
       display: inline-block
       transition: all .3s ease-in-out
 
     & > :last-child
-      position: absolute
-      top: 50%
-      left: 0
       opacity: 0
-      transform: translateY(-50%) translateY(-10px)
+      transform: translateY(-10px)
 
     &:hover
       & > :last-child
         opacity: 1
-        transform: translateY(-50%) translateY(0)
+        transform: translateY(0)
 
       & > :first-child
         opacity: 0

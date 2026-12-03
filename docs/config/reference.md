@@ -123,6 +123,12 @@ aside:
   card_author:
     avatar:                 # 作者卡头像，留空则回退全局 avatar.img
     description:            # 作者描述，留空则用站点 description
+    button:
+      enable: true
+      icon: fab fa-github   # 任意 Font Awesome 类名
+      text: Follow Me       # 按钮文案
+      link: https://github.com/xxxxxx
+      color:                # 按钮背景色，留空用主题蓝；悬停自动加深
 ```
 
 ## 右下角按钮 {#rightside}
